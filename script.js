@@ -227,7 +227,7 @@
       footer_note: "For dataset inquiries and access support, contact: wangxingyue2023@mail.sustech.edu.cn",
       footer_license: "For non-commercial academic & medical research use only.",
       modal_title: "FundusGround Dataset Access Request",
-      modal_subtitle: "Please provide your details to apply for access to the FundusGround dataset.",
+      modal_subtitle: "Please provide your details to request access. Requests are sent to wangxingyue2023@mail.sustech.edu.cn.",
       lbl_name: "Full Name",
       lbl_email: "Institutional Email",
       lbl_org: "Institution / Affiliation",
@@ -248,8 +248,9 @@
       btn_cancel: "Cancel",
       btn_submit: "Submit Request",
       success_title: "Application Prepared",
-      success_desc: "Your dataset access request has been generated. Please send it via email to the dataset maintainers or copy the summary below.",
+      success_desc: "Your dataset access request has been generated. Please send it via email to wangxingyue2023@mail.sustech.edu.cn or copy the summary below.",
       receipt_id: "Request ID:",
+      receipt_to: "Send to:",
       btn_mailto: "Send via Email App",
       btn_copy: "Copy Summary",
       btn_download: "Download JSON",
@@ -339,7 +340,7 @@
       footer_note: "数据集咨询与权限支持请联系：wangxingyue2023@mail.sustech.edu.cn",
       footer_license: "仅限非商业学术研究与医学科研使用。",
       modal_title: "FundusGround 数据集使用申请",
-      modal_subtitle: "请填写您的基本信息与研究用途，以申请完整 FundusGround 数据集。",
+      modal_subtitle: "请填写您的基本信息与研究用途，申请将发送至 wangxingyue2023@mail.sustech.edu.cn。",
       lbl_name: "申请人姓名",
       lbl_email: "机构邮箱",
       lbl_org: "所属机构 / 单位",
@@ -360,8 +361,9 @@
       btn_cancel: "取消",
       btn_submit: "提交申请",
       success_title: "申请信息已生成",
-      success_desc: "您的申请单已整理完成，请点击下方按钮通过邮件客户端发送给数据维护团队，或复制/下载申请摘要。",
+      success_desc: "您的申请单已整理完成，请点击下方按钮发送邮件至 wangxingyue2023@mail.sustech.edu.cn，或复制/下载申请摘要。",
       receipt_id: "申请编号：",
+      receipt_to: "收件邮箱：",
       btn_mailto: "通过邮件发送申请",
       btn_copy: "复制申请摘要",
       btn_download: "下载 JSON",
@@ -610,6 +612,8 @@
 
     accessForm.hidden = true;
     requestSuccess.hidden = false;
+    const modalWin = applyModal?.querySelector(".modal-window");
+    if (modalWin) modalWin.scrollTop = 0;
   });
 
   document.getElementById("copyReceiptBtn")?.addEventListener("click", async () => {

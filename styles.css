@@ -889,6 +889,11 @@ tfoot td {
   color: var(--text);
 }
 
+.modal-form[hidden],
+.request-success[hidden] {
+  display: none;
+}
+
 .modal-form {
   padding: 20px 24px 24px;
   display: flex;
@@ -1061,6 +1066,10 @@ tfoot td {
 .receipt-meta {
   font-size: 0.84rem;
   margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
 }
 
 .receipt-box pre {
