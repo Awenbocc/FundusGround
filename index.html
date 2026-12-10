@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FundusGround — Lesion-Grounded Fundus VQA Dataset</title>
+  <meta name="description" content="FundusGround is a lesion-grounded and explainable retinal fundus Visual Question Answering (VQA) dataset featuring 10,719 fundus images, 15,595 ETDRS-aligned lesions, and 84,524 VQA triplets." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">FG</span>
+        <span class="brand-text">FundusGround</span>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#overview" data-i18n="nav_overview">Overview</a>
+        <a href="#construction" data-i18n="nav_construction">Construction</a>
+        <a href="#statistics" data-i18n="nav_statistics">Statistics</a>
+        <a href="#samples" data-i18n="nav_samples">VQA Formats</a>
+        <a href="#access" data-i18n="nav_access">Access</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-ghost btn-sm" type="button" aria-label="Switch Language">中文</button>
+        <button class="btn btn-primary btn-sm open-apply-btn" type="button" data-i18n="nav_apply">Request Access</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-i18n="hero_badge">v2 (In Iteration) · Open Benchmark Dataset · med-vqa.com/FundusGround</span>
+        </div>
+        <h1>FundusGround <span class="version-pill">v2</span></h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          A Lesion-Grounded and Explainable Retinal Fundus Visual Question Answering Dataset
+        </p>
+        <p class="hero-desc" data-i18n="hero_desc">
+          FundusGround provides explicit lesion-type and standardized ETDRS anatomical-location grounding for retinal fundus VQA. Built from 10 ophthalmic datasets, it pairs 10,719 fundus images and 15,595 expert-reviewed lesion annotations with 84,524 structured question–answer–rationale triplets across five task formats.
+        </p>
+        <div class="version-notice" role="status">
+          <span class="version-notice-tag" data-i18n="ver_tag">Version Notice</span>
+          <span data-i18n="ver_notice">Current release is <strong>v2</strong>. The dataset is still undergoing active iteration and refinement.</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary open-apply-btn" type="button" data-i18n="hero_cta_apply">
+            Request Dataset Access
+          </button>
+          <a href="#statistics" class="btn btn-outline" data-i18n="hero_cta_stats">
+            View Dataset Statistics
+          </a>
+        </div>
+
+        <!-- Key Numbers -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">10,719</div>
+            <div class="metric-label" data-i18n="metric_images">Fundus Images</div>
+            <div class="metric-sub" data-i18n="metric_images_sub">10 ophthalmic sources · 7 categories</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">15,595</div>
+            <div class="metric-label" data-i18n="metric_lesions">Annotated Lesions</div>
+            <div class="metric-sub" data-i18n="metric_lesions_sub">14 lesion &amp; abnormality types</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">84,524</div>
+            <div class="metric-label" data-i18n="metric_qa">VQA Triplets</div>
+            <div class="metric-sub" data-i18n="metric_qa_sub">5 formats with clinical rationale</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">ETDRS</div>
+            <div class="metric-label" data-i18n="metric_grid">Anatomical Grid</div>
+            <div class="metric-sub" data-i18n="metric_grid_sub">Macula, Inner, Outer &amp; Peripheral</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Overview -->
+    <section id="overview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="overview_title">Dataset Highlights</h2>
+          <p data-i18n="overview_lead">Designed to reflect real-world ophthalmic reading workflows with structured, verifiable visual evidence.</p>
+        </div>
+        <div class="cards-3">
+          <article class="info-card">
+            <div class="card-tag" data-i18n="hl1_tag">Standardized Anatomy</div>
+            <h3 data-i18n="hl1_title">ETDRS Spatial Grounding</h3>
+            <p data-i18n="hl1_desc">
+              Every fundus image is aligned via foveal center and optic disc landmarks to establish a macula-centered Early Treatment Diabetic Retinopathy Study (ETDRS) coordinate system covering the central macula, inner ring, outer ring, and near-peripheral retina across four quadrants (Superior, Inferior, Nasal, Temporal).
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="card-tag" data-i18n="hl2_tag">Structured Evidence</div>
+            <h3 data-i18n="hl2_title">Fine-Grained Lesion Ontology</h3>
+            <p data-i18n="hl2_desc">
+              Heterogeneous labels from 10 source datasets are unified into 14 clinically meaningful lesion and abnormality classes spanning vascular lesions, exudative lesions, structural lesions, and ocular abnormalities, all reviewed by experienced ophthalmologists.
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="card-tag" data-i18n="hl3_tag">Rigorous Splits</div>
+            <h3 data-i18n="hl3_title">In-Distribution &amp; External Validation</h3>
+            <p data-i18n="hl3_desc">
+              Eight datasets are pooled into primary Train (64,011) and Test (11,779) splits, while ORIGA and IDRiD are reserved exclusively as an External Validation set (8,734) with zero image or question overlap for cross-dataset generalization evaluation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Construction -->
+    <section id="construction" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="construct_title">Three-Stage Data Construction</h2>
+          <p data-i18n="construct_lead">From multi-source clinical unification to ophthalmologist-verified VQA triplets.</p>
+        </div>
+
+        <div class="pipeline-steps">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <h3 data-i18n="step1_title">Anatomical Alignment &amp; ETDRS Partitioning</h3>
+              <p data-i18n="step1_desc">
+                10,719 images are collected across 10 datasets (IDRiD, Retinal-Lesions, FGADR, Kaggle Cataract, PALM, in-house PM, HPMI, ADAM, ORIGA, REFUGE). Fovea and optic disc landmarks are detected, manually refined, and used to partition each image into standardized ETDRS regions.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <h3 data-i18n="step2_title">Lesion Annotation &amp; Region Projection</h3>
+              <p data-i18n="step2_desc">
+                Segmentation masks and bounding boxes are unified into a common lesion ontology and projected onto overlapping ETDRS subregions. Experienced ophthalmologists review borderline and overlapping lesions to ensure clinical consistency.
+              </p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <h3 data-i18n="step3_title">Human-AI Collaborative VQA &amp; Filtering</h3>
+              <p data-i18n="step3_desc">
+                Candidate questions and rationales are generated from structured lesion JSON across five formats, then screened through rule-based validation, model-assisted clinical plausibility filtering, and final ophthalmologist review.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-box">
+          <img
+            src="assets/construction_pipeline.png"
+            alt="Three-stage dataset construction pipeline of FundusGround"
+            class="zoomable-img"
+            loading="lazy"
+          />
+          <figcaption data-i18n="construct_fig_cap">
+            Overview of the three-stage dataset construction pipeline: (1) anatomical alignment and ETDRS partitioning, (2) fine-grained lesion annotation and region mapping, and (3) multi-type VQA construction with quality control. (Click image to enlarge)
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Dataset Statistics -->
+    <section id="statistics" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="stats_title">Dataset Statistics</h2>
+          <p data-i18n="stats_lead">Comprehensive breakdown of disease categories, lesion types, ETDRS spatial distribution, and official splits.</p>
+        </div>
+
+        <figure class="figure-box">
+          <img
+            src="assets/data_statistics.png"
+            alt="Distribution of disease categories, lesion types, and ETDRS regions in FundusGround"
+            class="zoomable-img"
+            loading="lazy"
+          />
+          <figcaption data-i18n="stats_fig_cap">
+            (a) Disease category distribution across 10,719 fundus images; (b) Lesion type distribution across 15,595 instances; (c) Region-wise lesion counts across the ETDRS grid and near-peripheral quadrants. (Click image to enlarge)
+          </figcaption>
+        </figure>
+
+        <div class="stats-tables-grid">
+          <!-- Table 1: VQA Splits -->
+          <div class="table-card">
+            <div class="table-card-head">
+              <h3 data-i18n="table1_title">VQA Question Distribution &amp; Splits</h3>
+              <span class="badge-note" data-i18n="table1_note">84,524 Total Pairs</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="col_qtype">Question Type</th>
+                    <th>Train</th>
+                    <th>Test</th>
+                    <th data-i18n="col_extval">External Val</th>
+                    <th data-i18n="col_overall">Overall</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-i18n="qt_multi">Multi-choice</td>
+                    <td>15,415</td>
+                    <td>3,587</td>
+                    <td>1,054</td>
+                    <td><strong>20,056</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="qt_single">Single-choice</td>
+                    <td>17,662</td>
+                    <td>3,178</td>
+                    <td>802</td>
+                    <td><strong>21,642</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="qt_closed">Closed-ended</td>
+                    <td>17,786</td>
+                    <td>3,116</td>
+                    <td>538</td>
+                    <td><strong>21,440</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="qt_open">Open-ended</td>
+                    <td>7,253</td>
+                    <td>874</td>
+                    <td>1,441</td>
+                    <td><strong>9,568</strong></td>
+                  </tr>
+                  <tr>
+                    <td data-i18n="qt_spatial">Spatial-referring</td>
+                    <td>5,895</td>
+                    <td>1,024</td>
+                    <td>4,899</td>
+                    <td><strong>11,818</strong></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td data-i18n="col_total">Total</td>
+                    <td>64,011</td>
+                    <td>11,779</td>
+                    <td>8,734</td>
+                    <td>84,524</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 2: Disease & Source Summary -->
+          <div class="table-card">
+            <div class="table-card-head">
+              <h3 data-i18n="table2_title">Disease Categories &amp; Source Datasets</h3>
+              <span class="badge-note" data-i18n="table2_note">10,719 Images</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="col_disease">Condition</th>
+                    <th data-i18n="col_count">Images</th>
+                    <th data-i18n="col_share">Share</th>
+                    <th data-i18n="col_sources">Source Datasets</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Normal</td>
+                    <td>4,045</td>
+                    <td>37.74%</td>
+                    <td>Multi-source healthy controls</td>
+                  </tr>
+                  <tr>
+                    <td>Diabetic Retinopathy (DR)</td>
+                    <td>3,266</td>
+                    <td>30.47%</td>
+                    <td>IDRiD*, Retinal-Lesions, FGADR</td>
+                  </tr>
+                  <tr>
+                    <td>High Myopia</td>
+                    <td>968</td>
+                    <td>9.03%</td>
+                    <td>HPMI</td>
+                  </tr>
+                  <tr>
+                    <td>Pathologic Myopia</td>
+                    <td>916</td>
+                    <td>8.55%</td>
+                    <td>PALM, In-house PM</td>
+                  </tr>
+                  <tr>
+                    <td>Cataract</td>
+                    <td>841</td>
+                    <td>7.85%</td>
+                    <td>Kaggle Cataract Dataset</td>
+                  </tr>
+                  <tr>
+                    <td>Glaucoma</td>
+                    <td>458</td>
+                    <td>4.27%</td>
+                    <td>ORIGA*, REFUGE</td>
+                  </tr>
+                  <tr>
+                    <td>AMD</td>
+                    <td>225</td>
+                    <td>2.10%</td>
+                    <td>ADAM</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-footnote" data-i18n="table2_footnote">
+              * IDRiD and ORIGA are held out exclusively for the External Validation split.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VQA Formats & Sample Explorer -->
+    <section id="samples" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="samples_title">Five VQA Formats &amp; Structured Evidence</h2>
+          <p data-i18n="samples_lead">Select a question format to inspect how answers are grounded in lesion types and ETDRS regions.</p>
+        </div>
+
+        <div class="sample-explorer">
+          <div class="tab-bar" role="tablist" aria-label="VQA Format Tabs">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-format="open" data-i18n="qt_open">Open-ended</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-format="closed" data-i18n="qt_closed">Closed-ended</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-format="single" data-i18n="qt_single">Single-choice</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-format="multi" data-i18n="qt_multi">Multi-choice</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-format="spatial" data-i18n="qt_spatial">Spatial-referring</button>
+          </div>
+
+          <div class="sample-body">
+            <div class="sample-qa" id="sampleDisplay">
+              <!-- Populated by script.js -->
+            </div>
+            <div class="sample-json">
+              <div class="json-header">
+                <span data-i18n="json_title">Structured Lesion Annotation (JSON)</span>
+                <span class="json-tag">ETDRS-Aligned</span>
+              </div>
+              <pre><code id="sampleJsonCode"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dataset Access Section -->
+    <section id="access" class="section">
+      <div class="container">
+        <div class="access-banner">
+          <div class="access-info">
+            <span class="card-tag" data-i18n="access_tag">Academic &amp; Research Release</span>
+            <h2 data-i18n="access_title">Request Access to FundusGround</h2>
+            <p data-i18n="access_desc">
+              FundusGround is available for non-commercial academic and clinical research. Submit the application form below to request access to the full dataset package.
+            </p>
+            <ul class="access-list">
+              <li data-i18n="access_item1">10,719 Retinal Fundus Images &amp; 84,524 VQA Triplets</li>
+              <li data-i18n="access_item2">Official Train / Test Splits &amp; External Validation Set (ORIGA &amp; IDRiD)</li>
+              <li data-i18n="access_item3">Structured Lesion &amp; ETDRS Coordinate Annotations (JSON)</li>
+            </ul>
+            <div class="access-actions">
+              <button class="btn btn-primary open-apply-btn" type="button" data-i18n="access_open_btn">
+                Open Application Window
+              </button>
+            </div>
+          </div>
+
+          <div class="access-preview-card">
+            <div class="preview-header">
+              <span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span data-i18n="preview_win_title">Dataset Access Application</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-row">
+                <span data-i18n="preview_f1">Applicant Name &amp; Email</span>
+                <span class="pill-req" data-i18n="required_badge">Required</span>
+              </div>
+              <div class="preview-row">
+                <span data-i18n="preview_f2">Institution &amp; Country / Region</span>
+                <span class="pill-req" data-i18n="required_badge">Required</span>
+              </div>
+              <div class="preview-row">
+                <span data-i18n="preview_f3">Full Dataset Package</span>
+                <span class="pill-opt" data-i18n="custom_badge">Full Release</span>
+              </div>
+              <div class="preview-row">
+                <span data-i18n="preview_f4">Research Purpose &amp; Terms</span>
+                <span class="pill-req" data-i18n="required_badge">Required</span>
+              </div>
+              <button class="btn btn-outline btn-full open-apply-btn" type="button" data-i18n="preview_btn">
+                Fill Out Request Form →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>FundusGround (v2)</strong> · <a href="https://www.med-vqa.com/FundusGround" target="_blank" rel="noopener">https://www.med-vqa.com/FundusGround</a>
+        <p class="footer-note" data-i18n="footer_note">
+          For dataset inquiries and access support, contact: <a href="mailto:wangxingyue2023@mail.sustech.edu.cn">wangxingyue2023@mail.sustech.edu.cn</a>
+        </p>
+      </div>
+      <div class="footer-meta" data-i18n="footer_license">
+        For non-commercial academic &amp; medical research use only.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dataset Application Modal Window -->
+  <div id="applyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle" hidden>
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <h2 id="applyModalTitle" data-i18n="modal_title">FundusGround Dataset Access Request</h2>
+          <p data-i18n="modal_subtitle">Please provide your details to apply for access to the FundusGround dataset.</p>
+        </div>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close application window">&times;</button>
+      </div>
+
+      <form id="accessForm" class="modal-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="applicantName">
+              <span data-i18n="lbl_name">Full Name</span> <span class="req">*</span>
+            </label>
+            <input id="applicantName" name="name" type="text" required placeholder="e.g., Jane Doe" />
+          </div>
+
+          <div class="form-field">
+            <label for="applicantEmail">
+              <span data-i18n="lbl_email">Institutional Email</span> <span class="req">*</span>
+            </label>
+            <input id="applicantEmail" name="email" type="email" required placeholder="e.g., j.doe@university.edu" />
+          </div>
+
+          <div class="form-field">
+            <label for="applicantOrg">
+              <span data-i18n="lbl_org">Institution / Affiliation</span> <span class="req">*</span>
+            </label>
+            <input id="applicantOrg" name="institution" type="text" required placeholder="e.g., Department of Ophthalmology, ..." />
+          </div>
+
+          <div class="form-field">
+            <label for="applicantRegion">
+              <span data-i18n="lbl_region">Country / Region</span> <span class="req">*</span>
+            </label>
+            <input id="applicantRegion" name="region" type="text" list="regionOptions" required placeholder="e.g., China / United States / Singapore" />
+            <datalist id="regionOptions">
+              <option value="China"></option>
+              <option value="Hong Kong S.A.R., China"></option>
+              <option value="Singapore"></option>
+              <option value="United States"></option>
+              <option value="United Kingdom"></option>
+              <option value="Germany"></option>
+              <option value="Japan"></option>
+              <option value="South Korea"></option>
+              <option value="Canada"></option>
+              <option value="Australia"></option>
+            </datalist>
+          </div>
+
+          <div class="form-field">
+            <label for="applicantRole" data-i18n="lbl_role">Position / Role</label>
+            <select id="applicantRole" name="role">
+              <option value="Faculty / PI" data-i18n="role_faculty">Faculty / Principal Investigator</option>
+              <option value="Researcher / Postdoc" data-i18n="role_researcher">Researcher / Postdoc</option>
+              <option value="PhD / Master Student" data-i18n="role_student">PhD / Master Student</option>
+              <option value="Clinician / Ophthalmologist" data-i18n="role_clinician">Clinician / Ophthalmologist</option>
+              <option value="Industry R&D" data-i18n="role_industry">Industry R&amp;D</option>
+              <option value="Other" data-i18n="role_other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="applicantHomepage" data-i18n="lbl_homepage">Lab / Personal Homepage (Optional)</label>
+            <input id="applicantHomepage" name="homepage" type="url" placeholder="https://..." />
+          </div>
+        </div>
+
+        <fieldset class="form-fieldset">
+          <legend>
+            <span data-i18n="lbl_scope">Requested Dataset</span> <span class="req">*</span>
+          </legend>
+          <div class="checkbox-grid checkbox-grid-single">
+            <label class="check-card">
+              <input type="checkbox" name="scope" value="Full FundusGround Dataset (10,719 images, 84,524 VQA pairs & all annotations)" checked />
+              <span>
+                <strong data-i18n="scope_full_t">Full FundusGround Dataset</strong>
+                <small data-i18n="scope_full_d">10,719 images, 84,524 VQA pairs &amp; all annotations</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="applicantPurpose">
+            <span data-i18n="lbl_purpose">Intended Research Purpose &amp; Requirements</span> <span class="req">*</span>
+          </label>
+          <textarea id="applicantPurpose" name="purpose" rows="3" required placeholder="Briefly describe your research topic, intended use of FundusGround, or any specific split requirements..."></textarea>
+        </div>
+
+        <label class="terms-row">
+          <input id="agreeTerms" type="checkbox" required />
+          <span data-i18n="lbl_terms">
+            I confirm that the requested dataset will be used strictly for non-commercial academic/clinical research, will not be redistributed without permission, and will respect the licenses of all underlying source datasets.
+          </span>
+        </label>
+
+        <div id="formError" class="form-error" role="alert" hidden></div>
+
+        <div class="modal-footer">
+          <button id="cancelModalBtn" class="btn btn-ghost" type="button" data-i18n="btn_cancel">Cancel</button>
+          <button id="submitFormBtn" class="btn btn-primary" type="submit" data-i18n="btn_submit">Submit Request</button>
+        </div>
+      </form>
+
+      <!-- Confirmation View -->
+      <div id="requestSuccess" class="request-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3 data-i18n="success_title">Application Prepared</h3>
+        <p id="successMessage" data-i18n="success_desc">
+          Your dataset access request has been generated. Please send it via email to the dataset maintainers or copy the summary below.
+        </p>
+        <div class="receipt-box">
+          <div class="receipt-meta">
+            <span><strong data-i18n="receipt_id">Request ID:</strong> <code id="receiptId"></code></span>
+          </div>
+          <pre id="receiptSummary"></pre>
+        </div>
+        <div class="success-actions">
+          <a id="mailtoSubmitLink" class="btn btn-primary" href="#" data-i18n="btn_mailto">Send via Email App</a>
+          <button id="copyReceiptBtn" class="btn btn-outline" type="button" data-i18n="btn_copy">Copy Summary</button>
+          <button id="downloadReceiptBtn" class="btn btn-ghost" type="button" data-i18n="btn_download">Download JSON</button>
+          <button id="resetFormBtn" class="btn btn-ghost" type="button" data-i18n="btn_new">New Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Enlarged Figure" hidden>
+    <div class="lightbox-content">
+      <button id="closeLightboxBtn" class="lightbox-close" type="button" aria-label="Close enlarged image">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
